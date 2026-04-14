@@ -1,0 +1,114 @@
+{
+  "image_project": {
+    "type": "image",
+    "modelId": "flux1-schnell-fp8",
+    "positivePrompt": "A futuristic cityscape at golden hour, neon signs, volumetric fog, 8k",
+    "negativePrompt": "blurry, distorted, low quality, watermark",
+    "stylePrompt": "cyberpunk cinematic",
+    "numberOfMedia": 1,
+    "steps": 4,
+    "guidance": 1.0,
+    "outputFormat": "jpg",
+    "sizePreset": "square_hd"
+  },
+  "video_project_wan": {
+    "type": "video",
+    "modelId": "wan_v2.2-14b-fp8_t2v_lightx2v",
+    "positivePrompt": "A roaring ocean wave crashing against rocks, slow motion, cinematic 4k",
+    "negativePrompt": "shaking, flickering, morphing, blurry",
+    "duration": 5,
+    "fps": 32,
+    "width": 768,
+    "height": 512,
+    "steps": 4,
+    "teacacheThreshold": 0.3
+  },
+  "video_project_ltx": {
+    "type": "video",
+    "modelId": "ltx23-22b-fp8_t2v_dev",
+    "positivePrompt": "An astronaut floating in deep space, Earth in the background, hyper-realistic",
+    "negativePrompt": "low quality, blurry",
+    "duration": 5,
+    "fps": 24,
+    "steps": 25,
+    "sizePreset": "landscape_720p"
+  },
+  "audio_project": {
+    "type": "audio",
+    "modelId": "ace_step_1.5_turbo",
+    "positivePrompt": "High-energy synthwave track with 80s drum machines and soaring leads",
+    "duration": 60,
+    "bpm": 120,
+    "keyscale": "C# major",
+    "timesignature": "4",
+    "steps": 8,
+    "outputFormat": "mp3",
+    "numberOfMedia": 2
+  },
+  "audio_with_lyrics": {
+    "type": "audio",
+    "modelId": "ace_step_1.5_sft",
+    "positivePrompt": "Indie folk ballad with acoustic guitar and warm vocals",
+    "duration": 90,
+    "bpm": 85,
+    "keyscale": "G major",
+    "timesignature": "4",
+    "steps": 12,
+    "lyrics": "[Verse 1]\nWalking through the morning light\nShadows dancing left and right\n\n[Chorus]\nWe are the dreamers of the dawn\nCarrying the fire on and on",
+    "language": "en",
+    "outputFormat": "wav"
+  },
+  "chat_completion": {
+    "model": "qwen3.5-35b-a3b-gguf-q4km",
+    "messages": [
+      { "role": "system", "content": "You are a creative director for a visual effects studio." },
+      { "role": "user", "content": "Suggest 5 cinematic scenes for a cyberpunk film set in 2077." }
+    ],
+    "max_tokens": 4096,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "chat_with_tools": {
+    "model": "qwen3.5-35b-a3b-gguf-q4km",
+    "messages": [
+      { "role": "user", "content": "Create a dramatic sunset landscape image for me" }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "generate_image",
+          "description": "Generate a high-quality image using the Sogni Supernet",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "prompt": { "type": "string", "description": "Detailed image description" },
+              "model": { "type": "string", "enum": ["flux1-schnell-fp8", "z_image_bf16"] },
+              "width": { "type": "number" },
+              "height": { "type": "number" }
+            },
+            "required": ["prompt"]
+          }
+        }
+      }
+    ],
+    "tool_choice": "auto",
+    "think": true
+  },
+  "controlnet_project": {
+    "type": "image",
+    "modelId": "coreml-cyberrealistic_v70_768",
+    "positivePrompt": "A knight in glowing golden armor, dramatic lighting",
+    "negativePrompt": "blurry, distorted",
+    "controlNet": {
+      "name": "openpose",
+      "strength": 0.85,
+      "mode": "balanced",
+      "guidanceStart": 0,
+      "guidanceEnd": 0.8
+    },
+    "steps": 25,
+    "guidance": 7.5,
+    "outputFormat": "png"
+  }
+}
